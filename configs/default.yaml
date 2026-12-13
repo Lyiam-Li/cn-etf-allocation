@@ -1,0 +1,193 @@
+project:
+  name: "cn-etf-allocation"
+  db_path: "data/etf_research.db"
+  raw_dir: "data/raw"
+  schema_path: "sql/schema.sql"
+  queries_dir: "sql/queries"
+  start_date: "2017-01-01"
+  core_sample_start: "2017-08-24"
+  end_date: null
+
+assets:
+  - etf_code: "510300"
+    etf_name: "华泰柏瑞沪深300ETF"
+    asset_class: "Equity"
+    sub_class: "A股大盘"
+    benchmark_index_code: "000300"
+    benchmark_index_name: "沪深300指数"
+    inception_date: "2012-05-28"
+    mgmt_fee_bps: 50.0
+    custody_fee_bps: 10.0
+    is_core: 1
+
+  - etf_code: "510500"
+    etf_name: "南方中证500ETF"
+    asset_class: "Equity"
+    sub_class: "A股中小盘"
+    benchmark_index_code: "000905"
+    benchmark_index_name: "中证500指数"
+    inception_date: "2013-03-15"
+    mgmt_fee_bps: 50.0
+    custody_fee_bps: 10.0
+    is_core: 1
+
+  - etf_code: "510880"
+    etf_name: "华泰柏瑞上证红利ETF"
+    asset_class: "Equity"
+    sub_class: "A股红利价值"
+    benchmark_index_code: "000015"
+    benchmark_index_name: "上证红利指数"
+    inception_date: "2007-01-18"
+    mgmt_fee_bps: 50.0
+    custody_fee_bps: 10.0
+    is_core: 1
+
+  - etf_code: "159920"
+    etf_name: "华夏恒生ETF"
+    asset_class: "CrossBorder"
+    sub_class: "港股宽基"
+    benchmark_index_code: "HSI"
+    benchmark_index_name: "恒生指数"
+    inception_date: "2012-10-22"
+    mgmt_fee_bps: 60.0
+    custody_fee_bps: 15.0
+    is_core: 1
+
+  - etf_code: "513100"
+    etf_name: "国泰纳斯达克100ETF"
+    asset_class: "CrossBorder"
+    sub_class: "美股科技"
+    benchmark_index_code: "NDX"
+    benchmark_index_name: "纳斯达克100指数"
+    inception_date: "2013-05-15"
+    mgmt_fee_bps: 60.0
+    custody_fee_bps: 20.0
+    is_core: 1
+
+  - etf_code: "511260"
+    etf_name: "国泰上证10年期国债ETF"
+    asset_class: "Bond"
+    sub_class: "长久期利率债"
+    benchmark_index_code: "000012"
+    benchmark_index_name: "上证国债指数"
+    inception_date: "2017-08-24"
+    mgmt_fee_bps: 15.0
+    custody_fee_bps: 5.0
+    is_core: 1
+
+  - etf_code: "518880"
+    etf_name: "华安黄金ETF"
+    asset_class: "Commodity"
+    sub_class: "现货黄金"
+    benchmark_index_code: "AU9999"
+    benchmark_index_name: "上海金Au99.99"
+    inception_date: "2013-07-29"
+    mgmt_fee_bps: 50.0
+    custody_fee_bps: 10.0
+    is_core: 1
+
+  - etf_code: "511880"
+    etf_name: "银华日利货币ETF"
+    asset_class: "Cash"
+    sub_class: "场内货币现金"
+    benchmark_index_code: "CASH"
+    benchmark_index_name: "货币基准"
+    inception_date: "2013-04-01"
+    mgmt_fee_bps: 30.0
+    custody_fee_bps: 9.0
+    is_core: 1
+
+macro_lag_rules:
+  CN_10Y_YIELD:
+    name: "中债10年期国债到期收益率"
+    unit: "%"
+    frequency: "D"
+    lag_mode: "next_trade_day"
+  CN_2Y_YIELD:
+    name: "中债2年期国债到期收益率"
+    unit: "%"
+    frequency: "D"
+    lag_mode: "next_trade_day"
+  CN_10Y_2Y_SPREAD:
+    name: "中债10Y-2Y期限利差"
+    unit: "%"
+    frequency: "D"
+    lag_mode: "next_trade_day"
+  US_10Y_YIELD:
+    name: "美国10年期国债到期收益率"
+    unit: "%"
+    frequency: "D"
+    lag_mode: "next_trade_day"
+  CN_PMI_MFG:
+    name: "中国制造业PMI"
+    unit: "index"
+    frequency: "M"
+    release_day_of_next_month: 1
+  CN_CPI_YOY:
+    name: "中国CPI当月同比"
+    unit: "%"
+    frequency: "M"
+    release_day_of_next_month: 10
+  CN_M2_YOY:
+    name: "中国M2同比增速"
+    unit: "%"
+    frequency: "M"
+    release_day_of_next_month: 15
+  CN_M1_YOY:
+    name: "中国M1同比增速"
+    unit: "%"
+    frequency: "M"
+    release_day_of_next_month: 15
+  CN_M1_M2_SCISSOR:
+    name: "中国M1-M2增速剪刀差"
+    unit: "%"
+    frequency: "M"
+    release_day_of_next_month: 15
+
+backtest:
+  warmup_days: 252
+  oos_start_date: "2018-08-31"
+  rebalance_freq: "M"
+  fee_bps_one_way: 5.0
+  no_trade_band: 0.0
+  execution_lag: 0
+  rf_annual: 0.02
+  output_dir: "outputs"
+  benchmarks:
+    Classic_60_40:
+      "510300": 0.30
+      "510500": 0.15
+      "510880": 0.15
+      "511260": 0.40
+    Plain_FIPlus_80_20:
+      "511260": 0.70
+      "511880": 0.10
+      "510300": 0.20
+    FixedIncomePlus_80_20:
+      "511260": 0.70
+      "511880": 0.10
+      "510300": 0.08
+      "510880": 0.07
+      "518880": 0.05
+
+models:
+  lookback_days: 252
+  exclude_cash:
+    - "511880"
+  mvo_max_weight: 0.40
+  mvo_reg_max_weight: 0.35
+  mvo_turnover_penalty: 0.5
+  hrp_linkage: "ward"
+
+macro_taa:
+  zscore_window_months: 36
+  min_zscore_months: 12
+  deadzone: 0.35
+  rp_max_tilt: 0.20
+  bl_delta: 2.5
+  bl_tau: 0.05
+  bl_view_scale: 0.015
+  bl_confidence: 0.50
+  premium_threshold: 0.05
+  premium_max_haircut: 0.50
+  fi_plus_target_vol: 0.04

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cn-etf-allocation"
+version = "0.1.0"
+description = "中国大类资产与 ETF 多策略配置及绩效归因系统"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "李尧" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "akshare>=1.14",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "scikit-learn>=1.3",
+    "tabulate>=0.9",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+app = [
+    "streamlit>=1.32",
+]
+
+[project.scripts]
+etf-alloc = "etf_alloc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
